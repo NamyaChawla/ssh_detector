@@ -10,8 +10,6 @@ with open("OpenSSH_2k.log") as log:
         match = re.search(r"Failed password for (?:invalid user )?(\S+) from (\S+)", line)
         if match:
             user, ip = match.groups()
-
-            # A line can stand for several attempts: "message repeated 5 times"
             repeated = re.search(r"message repeated (\d+) times", line)
             if repeated:
                 attempts = int(repeated.group(1))
